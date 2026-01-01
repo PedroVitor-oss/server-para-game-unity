@@ -1,10 +1,19 @@
 // server.js - Node.js com ws library
 const WebSocket = require('ws');
 const http = require('http');
+const express = require("express");
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+
 
 // Criar servidor HTTP
-const server = http.createServer();
+const server = http.createServer(app);
 const wss = new WebSocket.Server({ server, path: '/ws' });
+
+app.get('/', (req, res) => {
+    res.send('Servidor WebSocket online 🚀');
+});
 
 //dados
 let player;
@@ -98,8 +107,8 @@ wss.on('connection', (ws) => {
     });
 });
 
-server.listen(3000, () => {
-    console.log('Servidor Node.js WebSocket rodando na porta 8080');
+server.listen(PORT, () => {
+    console.log('Servidor Node.js WebSocket rodando na porta '+PORT);
 });
 
 function CreateID() {

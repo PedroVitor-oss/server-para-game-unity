@@ -15,6 +15,11 @@ app.get('/', (req, res) => {
     res.send('Servidor WebSocket online 🚀');
 });
 
+// No seu Node.js (exemplo)
+app.get('/status', (req, res) => {
+    res.status(200).json({ status: 'online', timestamp: Date.now() });
+});
+
 //dados
 let player;
 let players = [];
